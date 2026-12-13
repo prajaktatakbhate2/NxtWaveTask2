@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Badge, Col, Container, Navbar, Row } from 'react-bootstrap';
-import { clearChatSession, fetchSystemStatus, sendChatQuestion } from './api';
+import { API_BASE_URL, clearChatSession, fetchSystemStatus, sendChatQuestion } from './api';
 import { ChatPanel } from './components/ChatPanel';
 import { SecurityControlsPanel } from './components/SecurityControlsPanel';
 import { ToolInspectorPanel } from './components/ToolInspectorPanel';
@@ -25,7 +25,7 @@ function App() {
       }
       setError(null);
     } catch {
-      setError('Cannot reach Spring Boot backend at http://localhost:8086. Start the backend server first.');
+      setError(`Cannot reach Spring Boot backend at ${API_BASE_URL}. Start the backend or wait a moment if it is waking up.`);
     }
   }, []);
 
